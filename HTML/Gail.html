@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For a Friend</title>
+<style>
+    /* --- your CSS exactly as before --- */
+    :root {
+        --dark-navy: #191932;
+        --deep-red: #6e0000;
+        --pale-pink: #ffdde5;
+        --light-lavender: #dcd6f7;
+        --dark-green: #1a3a1a;
+        --sage-green: #b4c2b4;
+        --stormy-sky-start: #4d5053;
+        --stormy-sky-end: #656a6e;
+        --moon-color: #fefde1;
+        --tree-color: #4a2e1d;
+    }
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: var(--dark-navy); }
+    .scene { width: 500px; height: 800px; position: relative; overflow: hidden; background: linear-gradient(to bottom, var(--stormy-sky-start), var(--stormy-sky-end)); animation: dayToNight 20s forwards; animation-delay: 2s; cursor: pointer; }
+    .scene::before { content: 'Click to play audio'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-family: sans-serif; font-size: 20px; z-index: 100; opacity: 1; transition: opacity 1s; }
+    .scene.playing::before { opacity: 0; }
+    .sky { position: absolute; width: 100%; height: 60%; }
+    .stars { position: absolute; width: 2px; height: 2px; background-color: white; border-radius: 50%; opacity: 0; box-shadow: 100px 50px white, 200px 120px white, 350px 80px white, 400px 200px white, 50px 250px white, 280px 300px white, 150px 350px white; animation: starsTwinkle 15s forwards; animation-delay: 8s; }
+    .moon { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); width: 120px; height: 120px; background-color: var(--moon-color); border-radius: 50%; opacity: 0; box-shadow: 0 0 0 0 rgba(220, 214, 247, 0.4); animation: moonRiseAndGlow 20s forwards; animation-delay: 4s; }
+    .cloud { position: absolute; background-color: #ffffff; border-radius: 50px; opacity: 0.8; animation: drift 60s linear infinite; }
+    .cloud.c1 { top: 40px; left: -150px; width: 150px; height: 50px; animation-duration: 50s; }
+    .cloud.c2 { top: 120px; left: -200px; width: 200px; height: 70px; animation-duration: 70s; animation-delay: -10s; }
+    .cloud.c3 { top: 80px; left: -100px; width: 120px; height: 40px; animation-duration: 40s; animation-delay: -25s; }
+    .field { position: absolute; bottom: 0; width: 100%; height: 40%; background: linear-gradient(to bottom, var(--sage-green), var(--dark-green)); }
+    .tree { position: absolute; bottom: 40%; right: 0; width: 20px; height: 200px; background-color: var(--tree-color); transform-origin: bottom center; animation: sway 10s ease-in-out infinite alternate; }
+    .branch { position: absolute; top: 40px; left: -120px; width: 150px; height: 15px; background-color: var(--tree-color); border-radius: 10px; }
+    .flower { position: absolute; bottom: 10px; transform-origin: bottom center; animation: sway 8s ease-in-out infinite alternate; }
+    .tulip { left: 50px; bottom: 40px; animation-duration: 9s; }
+    .tulip .stem { width: 5px; height: 80px; background-color: var(--dark-green); }
+    .tulip .head { position: relative; width: 30px; height: 40px; }
+    .tulip .petal { position: absolute; width: 15px; height: 40px; background-color: var(--pale-pink); border-radius: 40% 40% 0 0; }
+    .tulip .petal:nth-child(1) { left: 0; transform: rotate(-15deg); }
+    .tulip .petal:nth-child(2) { left: 8px; z-index: 1; height: 45px; }
+    .tulip .petal:nth-child(3) { right: 0; transform: rotate(15deg); }
+    .daisy { left: 200px; bottom: 20px; animation-duration: 11s; }
+    .daisy .stem { width: 4px; height: 60px; background-color: var(--dark-green); }
+    .daisy .head { position: relative; width: 50px; height: 50px; }
+    .daisy .center { position: absolute; width: 20px; height: 20px; background-color: #ffd700; border-radius: 50%; top: 15px; left: 15px; z-index: 2; }
+    .daisy .petal { position: absolute; width: 12px; height: 25px; background-color: white; border-radius: 50%; top: 12px; left: 19px; transform-origin: center bottom; }
+    .daisy .petal:nth-child(2) { transform: rotate(45deg); } .daisy .petal:nth-child(3) { transform: rotate(90deg); } .daisy .petal:nth-child(4) { transform: rotate(135deg); } .daisy .petal:nth-child(5) { transform: rotate(180deg); } .daisy .petal:nth-child(6) { transform: rotate(225deg); } .daisy .petal:nth-child(7) { transform: rotate(270deg); } .daisy .petal:nth-child(8) { transform: rotate(315deg); }
+    .lily { left: 350px; bottom: 50px; animation-duration: 7s; }
+    .lily .stem { width: 6px; height: 100px; background-color: var(--dark-green); }
+    .lily .head { position: relative; width: 60px; height: 60px; }
+    .lily .petal { position: absolute; width: 20px; height: 40px; background-color: var(--deep-red); border-radius: 50% 0; top: 10px; left: 20px; transform-origin: center bottom; }
+    .lily .petal:nth-child(1) { transform: rotate(-30deg); background-color: var(--light-lavender); } .lily .petal:nth-child(2) { transform: rotate(30deg); } .lily .petal:nth-child(3) { transform: rotate(90deg); background-color: var(--light-lavender); } .lily .petal:nth-child(4) { transform: rotate(150deg); } .lily .petal:nth-child(5) { transform: rotate(210deg); background-color: var(--light-lavender); } .lily .petal:nth-child(6) { transform: rotate(270deg); }
+    .owl { position: absolute; width: 70px; height: 90px; top: -100px; left: 30px; opacity: 0; animation: owlFlyIn 5s forwards; animation-delay: 10s; }
+    .owl-body { width: 100%; height: 100%; background-color: #6d5440; border-radius: 50% 50% 20% 20%; }
+    .owl-eye { position: absolute; top: 25px; width: 25px; height: 25px; background-color: #fff; border-radius: 50%; border: 2px solid #000; animation: blink 5s infinite; animation-delay: 2s; }
+    .left { left: 8px; } .right { right: 8px; }
+    .pupil { position: absolute; width: 10px; height: 10px; background-color: #000; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .beak { position: absolute; top: 45px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid #f39c12; }
+    @keyframes dayToNight { 0% { background: linear-gradient(to bottom, var(--stormy-sky-start), var(--stormy-sky-end)); } 100% { background: linear-gradient(to bottom, var(--dark-navy), #3c3c5a); } }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(700px); } }
+    @keyframes moonRiseAndGlow { 0% { opacity: 0; transform: translate(-50%, 100px); } 50% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 1; transform: translate(-50%, 0); box-shadow: 0 0 40px 15px var(--moon-color), 0 0 70px 30px var(--light-lavender); } }
+    @keyframes starsTwinkle { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+    @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+    @keyframes owlFlyIn { 0% { opacity: 0; transform: translate(-200px, -200px) rotate(-30deg); } 70% { opacity: 1; transform: translate(0, 0) rotate(0deg); } 100% { opacity: 1; } }
+    @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+    <div class="sky">
+        <div class="stars"></div>
+        <div class="moon"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+    </div>
+    <div class="field">
+        <div class="flower tulip"><div class="head"><div class="petal"></div><div class="petal"></div><div class="petal"></div></div><div class="stem"></div></div>
+        <div class="flower daisy"><div class="head"><div class="center"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div></div><div class="stem"></div></div>
+        <div class="flower lily"><div class="head"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div></div><div class="stem"></div></div>
+    </div>
+    <div class="tree">
+        <div class="branch">
+            <div class="owl"><div class="owl-body"></div><div class="owl-eye left"><div class="pupil"></div></div><div class="owl-eye right"><div class="pupil"></div></div><div class="beak"></div></div>
+        </div>
+    </div>
+</div>
+
+<audio id="wind-sfx" loop src="https://www.soundjay.com/nature/sounds/wind-howling-01.mp3"></audio>
+<audio id="crickets-sfx" loop src="https://www.soundjay.com/nature/sounds/crickets-01.mp3"></audio>
+<audio id="music-player"></audio>
+
+<script>
+const scene = document.getElementById('scene');
+const windSfx = document.getElementById('wind-sfx');
+const cricketsSfx = document.getElementById('crickets-sfx');
+const musicPlayer = document.getElementById('music-player');
+
+const playlist = [
+    'lana_del_rey.mp3',
+    'cigarettes_after_sex.mp3',
+    'kali_uchis.mp3',
+    'the_marias.mp3'
+];
+let currentTrack = 0;
+
+function startAudio() {
+    scene.classList.add('playing');
+
+    windSfx.volume = 0.3;
+    windSfx.play();
+
+    // NEW: preload music silently right after click
+    musicPlayer.src = playlist[currentTrack];
+    musicPlayer.volume = 0;
+    musicPlayer.play().catch(err => console.warn("Autoplay blocked:", err));
+
+    setTimeout(() => {
+        windSfx.pause();
+        cricketsSfx.volume = 0.2;
+        cricketsSfx.play();
+    }, 12000);
+
+    setTimeout(() => {
+        musicPlayer.volume = 0.5;
+    }, 15000);
+}
+
+function playNextSong() {
+    if (currentTrack >= playlist.length) {
+        currentTrack = 0;
+    }
+    musicPlayer.src = playlist[currentTrack];
+    musicPlayer.volume = 0.5;
+    musicPlayer.play();
+    currentTrack++;
+}
+
+musicPlayer.addEventListener('ended', playNextSong);
+scene.addEventListener('click', startAudio, { once: true });
+</script>
+</body>
+</html>
